@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pack Découverte Bien-Être | Forever Bien-Être</title>
+    <meta name="description" content="Découvrez notre coffret exclusif bien-être : huiles essentielles, bougies relaxantes et guide méditation. Livraison gratuite.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Stripe -->
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">✦</span>
+                Forever Bien-Être
+            </a>
+            <div class="nav-links">
+                <a href="#produit">Le Coffret</a>
+                <a href="#bienfaits">Bienfaits</a>
+                <a href="#temoignages">Avis</a>
+                <a href="#commander" class="btn-nav">Commander</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">Édition Limitée 2026</span>
+                <h1>Pack Découverte<br><span class="highlight">Bien-Être</span></h1>
+                <p class="hero-description">
+                    Offrez-vous un moment de sérénité avec notre coffret exclusif.
+                    Huiles essentielles bio, bougies artisanales et guide de méditation
+                    pour transformer votre quotidien.
+                </p>
+                <div class="hero-price">
+                    <span class="price-old">89,00 €</span>
+                    <span class="price-new">59,00 €</span>
+                    <span class="price-badge">-34%</span>
+                </div>
+                <a href="#commander" class="btn btn-primary btn-lg">
+                    <span>Commander maintenant</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <p class="hero-guarantee">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    Satisfait ou remboursé 30 jours • Livraison gratuite
+                </p>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <div class="floating-element elem-1">🌿</div>
+                    <div class="floating-element elem-2">✨</div>
+                    <div class="floating-element elem-3">🕯️</div>
+                    <div class="product-showcase">
+                        <div class="product-card-hero">
+                            <div class="product-visual">
+                                <div class="product-box">
+                                    <div class="box-content">
+                                        <span class="box-icon">🧘‍♀️</span>
+                                        <span class="box-text">Coffret Premium</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Contenu du Coffret -->
+    <section id="produit" class="section-product">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Ce qui vous attend</span>
+                <h2>Contenu du Coffret</h2>
+                <p>Chaque élément a été soigneusement sélectionné pour votre bien-être</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-item">
+                    <div class="product-icon">🌸</div>
+                    <h3>Huiles Essentielles Bio</h3>
+                    <p>Trio d'huiles essentielles 100% pures : lavande, eucalyptus et orange douce. Certifiées biologiques.</p>
+                    <span class="product-value">Valeur : 35€</span>
+                </div>
+                <div class="product-item">
+                    <div class="product-icon">🕯️</div>
+                    <h3>Bougies Artisanales</h3>
+                    <p>2 bougies en cire de soja naturelle aux senteurs apaisantes. Fabriquées à la main en France.</p>
+                    <span class="product-value">Valeur : 28€</span>
+                </div>
+                <div class="product-item">
+                    <div class="product-icon">📖</div>
+                    <h3>Guide Méditation</h3>
+                    <p>Livre de 50 pages avec 21 exercices de méditation guidée pour débutants et confirmés.</p>
+                    <span class="product-value">Valeur : 19€</span>
+                </div>
+                <div class="product-item">
+                    <div class="product-icon">🎁</div>
+                    <h3>Bonus Exclusif</h3>
+                    <p>Accès à notre application mobile pendant 3 mois avec méditations audio et suivi personnalisé.</p>
+                    <span class="product-value">Valeur : 27€</span>
+                </div>
+            </div>
+            <div class="total-value">
+                <p>Valeur totale : <span class="strikethrough">109€</span> → <strong>59€</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bienfaits -->
+    <section id="bienfaits" class="section-benefits">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <span class="section-badge">Pourquoi ce coffret ?</span>
+                    <h2>Transformez votre quotidien</h2>
+                    <ul class="benefits-list">
+                        <li>
+                            <span class="benefit-icon">✓</span>
+                            <div>
+                                <strong>Réduction du stress</strong>
+                                <p>Les huiles essentielles et la méditation réduisent le cortisol de 23% en moyenne</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="benefit-icon">✓</span>
+                            <div>
+                                <strong>Meilleur sommeil</strong>
+                                <p>82% de nos clients rapportent une amélioration de leur qualité de sommeil</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="benefit-icon">✓</span>
+                            <div>
+                                <strong>Énergie retrouvée</strong>
+                                <p>Commencez vos journées avec clarté et vitalité grâce à nos rituels matinaux</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="benefit-icon">✓</span>
+                            <div>
+                                <strong>Moment pour soi</strong>
+                                <p>Créez votre bulle de sérénité en seulement 10 minutes par jour</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="benefits-visual">
+                    <div class="benefits-card">
+                        <div class="stat-card">
+                            <span class="stat-number">15 000+</span>
+                            <span class="stat-label">Coffrets vendus</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">4.9/5</span>
+                            <span class="stat-label">Note moyenne</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">97%</span>
+                            <span class="stat-label">Clients satisfaits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="temoignages" class="section-testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Ils nous font confiance</span>
+                <h2>Ce que disent nos clients</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Ce coffret a complètement changé ma routine du soir. Je dors mieux et je me sens plus sereine au quotidien."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <strong>Marie L.</strong>
+                            <span>Paris, France</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card featured">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Un cadeau parfait ! J'ai offert ce coffret à ma mère et elle l'adore. La qualité des produits est exceptionnelle."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <strong>Sophie D.</strong>
+                            <span>Lyon, France</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Le guide de méditation est incroyable. Simple, accessible et vraiment efficace. Je recommande à 100%."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">T</div>
+                        <div>
+                            <strong>Thomas R.</strong>
+                            <span>Bordeaux, France</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Commander -->
+    <section id="commander" class="section-order">
+        <div class="container">
+            <div class="order-card">
+                <div class="order-content">
+                    <div class="order-info">
+                        <span class="section-badge">Offre Spéciale</span>
+                        <h2>Commandez votre coffret</h2>
+                        <p>Profitez de -34% de réduction + livraison gratuite pour toute commande passée aujourd'hui.</p>
+
+                        <div class="order-includes">
+                            <h4>Votre commande inclut :</h4>
+                            <ul>
+                                <li>✓ Trio d'huiles essentielles bio</li>
+                                <li>✓ 2 bougies artisanales françaises</li>
+                                <li>✓ Guide méditation 50 pages</li>
+                                <li>✓ 3 mois d'accès app premium</li>
+                                <li>✓ Livraison gratuite en 48h</li>
+                                <li>✓ Garantie satisfait ou remboursé 30j</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="order-form">
+                        <div class="price-card">
+                            <div class="price-header">
+                                <span class="price-label">Pack Découverte Bien-Être</span>
+                                <div class="price-amount">
+                                    <span class="price-old-big">89,00 €</span>
+                                    <span class="price-new-big">59,00 €</span>
+                                </div>
+                                <span class="price-save">Vous économisez 30,00 €</span>
+                            </div>
+
+                            <div class="quantity-selector">
+                                <label>Quantité :</label>
+                                <div class="quantity-controls">
+                                    <button type="button" class="qty-btn" onclick="updateQuantity(-1)">−</button>
+                                    <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                                    <button type="button" class="qty-btn" onclick="updateQuantity(1)">+</button>
+                                </div>
+                            </div>
+
+                            <div class="order-total">
+                                <span>Total :</span>
+                                <span id="total-price">59,00 €</span>
+                            </div>
+
+                            <button type="button" id="checkout-button" class="btn btn-primary btn-block" onclick="initiateCheckout()">
+                                <span class="btn-text">Payer maintenant</span>
+                                <span class="btn-loader" style="display: none;">
+                                    <svg class="spinner" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70"/>
+                                    </svg>
+                                </span>
+                            </button>
+
+                            <div class="payment-methods">
+                                <span>Paiement sécurisé par</span>
+                                <div class="payment-icons">
+                                    <span class="payment-icon">💳 Carte</span>
+                                    <span class="payment-icon">🍎 Apple Pay</span>
+                                    <span class="payment-icon">G Google Pay</span>
+                                </div>
+                            </div>
+
+                            <div class="trust-badges">
+                                <div class="trust-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                                    </svg>
+                                    <span>Paiement 100% sécurisé</span>
+                                </div>
+                                <div class="trust-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                    <span>Garantie 30 jours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgence / Countdown -->
+    <section class="section-urgency">
+        <div class="container">
+            <div class="urgency-content">
+                <div class="urgency-icon">⏰</div>
+                <div class="urgency-text">
+                    <strong>Offre limitée !</strong>
+                    <p>Plus que <span id="stock-count">23</span> coffrets disponibles à ce prix</p>
+                </div>
+                <a href="#commander" class="btn btn-white">J'en profite →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Questions fréquentes</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Quels sont les délais de livraison ?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nous livrons en France métropolitaine en 48-72h ouvrées. La livraison est gratuite pour toutes les commandes.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Les huiles essentielles sont-elles vraiment bio ?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oui, toutes nos huiles essentielles sont certifiées AB (Agriculture Biologique) et Ecocert. Elles sont 100% pures et naturelles.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Comment fonctionne la garantie satisfait ou remboursé ?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Si vous n'êtes pas satisfait dans les 30 jours suivant votre achat, nous vous remboursons intégralement sur simple demande par email.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Puis-je offrir ce coffret en cadeau ?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolument ! Le coffret est présenté dans un packaging cadeau élégant. Vous pouvez ajouter un message personnalisé lors de la commande.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">✦</span>
+                        Forever Bien-Être
+                    </a>
+                    <p>Votre partenaire bien-être depuis 2020</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">CGV</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Pinterest">📌</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Forever Bien-Être. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

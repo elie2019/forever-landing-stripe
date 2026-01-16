@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande Annulée | Forever Bien-Être</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cancel-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FBF9F7 0%, #F5F3F0 100%);
+            padding: 2rem;
+        }
+        .cancel-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        .cancel-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #F5F3F0 0%, #E8E4DF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+        .cancel-icon span {
+            font-size: 3rem;
+        }
+        .cancel-card h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1A1918;
+        }
+        .cancel-card p {
+            color: #8B8680;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .help-box {
+            background: #E8F4F1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .help-box h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #2D8B7A;
+        }
+        .help-box p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #2D8B7A;
+            color: #2D8B7A;
+        }
+        .btn-secondary:hover {
+            background: #2D8B7A;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="cancel-page">
+        <div class="cancel-card">
+            <div class="cancel-icon">
+                <span>🛒</span>
+            </div>
+
+            <h1>Votre panier vous attend</h1>
+
+            <p>
+                Votre commande n'a pas été finalisée.
+                Pas d'inquiétude, votre Pack Découverte Bien-Être est toujours disponible !
+            </p>
+
+            <div class="help-box">
+                <h3>💬 Besoin d'aide ?</h3>
+                <p>
+                    Si vous avez rencontré un problème lors du paiement ou si vous avez des questions,
+                    notre équipe est là pour vous aider.
+                </p>
+            </div>
+
+            <p style="font-size: 0.9rem;">
+                ⏰ Offre limitée : il ne reste que quelques coffrets à ce prix
+            </p>
+
+            <div class="btn-group">
+                <a href="index.html#commander" class="btn btn-primary">
+                    Finaliser ma commande
+                </a>
+                <a href="index.html" class="btn btn-secondary">
+                    Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
