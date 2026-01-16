@@ -1,0 +1,5 @@
+# Fichiers de configuration sensibles
+api/config.php
+
+# Stripe README avec clés test
+vendor/stripe-php/README.md

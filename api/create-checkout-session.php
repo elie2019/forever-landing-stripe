@@ -3,11 +3,7 @@
  * Forever Bien-Être - Stripe Checkout Session API
  *
  * Ce fichier crée une session de paiement Stripe Checkout
- *
- * CONFIGURATION REQUISE:
- * 1. Installer Stripe PHP SDK: composer require stripe/stripe-php
- * 2. Ou télécharger depuis: https://github.com/stripe/stripe-php
- * 3. Remplacer STRIPE_SECRET_KEY par votre clé secrète Stripe
+ * Version: 2.0.0 - Production avec vrais paiements test
  */
 
 // Headers CORS
@@ -29,19 +25,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Configuration Stripe
-// ⚠️ IMPORTANT: Remplacer par votre clé secrète Stripe
-define('STRIPE_SECRET_KEY', 'sk_test_VOTRE_CLE_SECRETE_STRIPE');
+// Configuration Stripe - Charger depuis config.php ou variable d'environnement
+// IMPORTANT: Créer un fichier config.php avec: define('STRIPE_SECRET_KEY', 'sk_test_...');
+if (file_exists(__DIR__ . '/config.php')) {
+    require_once __DIR__ . '/config.php';
+} elseif (getenv('STRIPE_SECRET_KEY')) {
+    define('STRIPE_SECRET_KEY', getenv('STRIPE_SECRET_KEY'));
+} else {
+    // Clé par défaut pour développement local (remplacer en production)
+    define('STRIPE_SECRET_KEY', 'YOUR_STRIPE_SECRET_KEY');
+}
 
-// Charger la bibliothèque Stripe
-// Option 1: Via Composer (recommandé)
-// require_once '../vendor/autoload.php';
-
-// Option 2: Inclure manuellement
-// require_once '../stripe-php/init.php';
-
-// Pour la démo, on simule la réponse
-// En production, décommenter le code Stripe ci-dessous
+// Charger la bibliothèque Stripe (téléchargée manuellement)
+require_once __DIR__ . '/../vendor/stripe-php/init.php';
 
 try {
     // Récupérer les données de la requête
@@ -57,14 +53,10 @@ try {
         throw new Exception('Paramètres invalides');
     }
 
-    /*
-    // ========================================
-    // CODE STRIPE PRODUCTION
-    // Décommenter après avoir installé la lib
-    // ========================================
-
+    // Initialiser Stripe
     \Stripe\Stripe::setApiKey(STRIPE_SECRET_KEY);
 
+    // Créer la session Checkout
     $session = \Stripe\Checkout\Session::create([
         'payment_method_types' => ['card'],
         'line_items' => [[
@@ -86,27 +78,13 @@ try {
     ]);
 
     echo json_encode(['id' => $session->id]);
-    */
 
-    // ========================================
-    // RÉPONSE DE DÉMONSTRATION
-    // À remplacer par le code Stripe ci-dessus
-    // ========================================
-
-    // Simuler un ID de session pour la démo
-    $demoSessionId = 'cs_demo_' . bin2hex(random_bytes(16));
-
+} catch (\Stripe\Exception\ApiErrorException $e) {
+    http_response_code(400);
     echo json_encode([
-        'id' => $demoSessionId,
-        'demo' => true,
-        'message' => 'Mode démo - Configurez votre clé Stripe pour activer les paiements réels',
-        'data' => [
-            'priceId' => $priceId,
-            'quantity' => $quantity,
-            'total' => $quantity * 59.00
-        ]
+        'error' => $e->getMessage(),
+        'type' => 'stripe_error'
     ]);
-
 } catch (Exception $e) {
     http_response_code(400);
     echo json_encode([

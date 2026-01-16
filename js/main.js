@@ -9,13 +9,13 @@
 // ===================================
 
 const CONFIG = {
-    // Mode démo (true = pas de vraie transaction Stripe)
-    demoMode: true,
+    // Mode démo (false = vrais paiements test Stripe)
+    demoMode: false,
 
-    // Stripe - Remplacer par vos clés pour activer les vrais paiements
+    // Stripe - Clés TEST configurées (paiements visibles dans Dashboard)
     stripe: {
-        // Clé publique de test Stripe (remplacer par la vôtre)
-        publicKey: 'pk_test_51XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
+        // Clé publique TEST
+        publicKey: 'pk_test_51RM6xS01muTCbxCUhgscA5xCcefwBdf9CL1pvRMaqGKlUQqe9lOndeGdgO0nXrgAB4ISBWjkOniNbSFIcP0WxZK100DGhVeLSD',
         // En production: 'pk_live_VOTRE_CLE_LIVE'
     },
 
@@ -25,8 +25,8 @@ const CONFIG = {
         price: 59.00,
         originalPrice: 89.00,
         currency: 'EUR',
-        // ID du prix Stripe (créer dans le dashboard Stripe)
-        priceId: 'price_XXXXXXXXXXXXXXXX'
+        // ID du prix Stripe (créé via API)
+        priceId: 'price_1SqJWI01muTCbxCUCyM8OCZ0'
     },
 
     // API endpoints
